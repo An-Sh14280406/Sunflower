@@ -1,7 +1,6 @@
 # Living ASCII Portrait by Shikhar
-[Console]::CursorVisible = $false
+try { [Console]::CursorVisible = $false } catch {}
 try {
-    Clear-Host
     $raw = @"
                                                                     
                                                                     
@@ -1115,16 +1114,14 @@ try {
 "@
     $frames = $raw -split '\r?\n===FRAME===\r?\n'
     $f = 0
-    Write-Host "$([char]27)[36m" -NoNewline
+    $esc = [char]27
+    Write-Host "$esc[2J$esc[H" -NoNewline
     while ($true) {
-        [Console]::SetCursorPosition(0, 0)
-        [Console]::Write($frames[$f])
-        [Console]::SetCursorPosition(0, 37)
-        Write-Host "$([char]27)[90mLiving ASCII Portrait by Shikhar (Press Ctrl+C to exit)$([char]27)[0m"
+        Write-Host "$esc[H$esc[36m$($frames[$f])`n$esc[90m✨ Living ASCII Portrait by Shikhar (Press Ctrl+C to exit)$esc[0m"
         $f = ($f + 1) % $frames.Count
         Start-Sleep -Milliseconds 85
     }
 } finally {
-    [Console]::CursorVisible = $true
+    try { [Console]::CursorVisible = $true } catch {}
     Write-Host "$([char]27)[0m"
 }
