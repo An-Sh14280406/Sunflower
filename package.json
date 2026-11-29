@@ -1,0 +1,21 @@
+{
+  "name": "living-ascii-portrait",
+  "version": "1.0.0",
+  "description": "Living ASCII Portrait by Shikhar",
+  "main": "index.html",
+  "scripts": {
+    "build": "echo 'Build successful'",
+    "start": "npx serve -s . -l $PORT"
+  },
+  "keywords": [
+    "ascii",
+    "canvas",
+    "portrait",
+    "interactive"
+  ],
+  "author": "Shikhar",
+  "license": "MIT",
+  "dependencies": {
+    "serve": "^14.2.4"
+  }
+}
