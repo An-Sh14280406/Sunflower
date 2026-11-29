@@ -1,21 +1,23 @@
 {
-  "name": "living-ascii-portrait",
+  "name": "sunflower-ascii",
   "version": "1.0.0",
   "description": "Living ASCII Portrait by Shikhar",
-  "main": "index.html",
+  "main": "server.js",
+  "bin": {
+    "sunflower-ascii": "./cli.js"
+  },
   "scripts": {
     "build": "echo 'Build successful'",
-    "start": "npx serve -s . -l $PORT"
+    "start": "node server.js"
   },
   "keywords": [
     "ascii",
     "canvas",
     "portrait",
-    "interactive"
+    "interactive",
+    "cli",
+    "terminal"
   ],
   "author": "Shikhar",
-  "license": "MIT",
-  "dependencies": {
-    "serve": "^14.2.4"
-  }
+  "license": "MIT"
 }
